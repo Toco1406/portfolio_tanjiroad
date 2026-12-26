@@ -148,6 +148,33 @@ button {
   color: #ffffff;
 }
 
+.button {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Seulement avec une souris : évite un survol « collé » sur mobile */
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-3px);
+  }
+
+  .button--primary:hover {
+    border-color: #ffffff;
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .button--secondary:hover {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
 /* Accessibilité */
 .skip-link {
   position: absolute;

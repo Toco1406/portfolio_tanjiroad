@@ -19,6 +19,7 @@ export const hero = {
   eyebrow: 'Voyage randonnée & photographie',
   title: 'Born to explore.',
   subtitle: "J'explore la planète à travers ma caméra",
+  imageAlt: 'Lucas, capuche sur la tête et visage couvert, devant des montagnes enneigées',
   primary: { label: 'Découvrir mes voyages', href: '/voyages' },
   secondary: { label: 'Photographie', href: '/photographie' },
 };

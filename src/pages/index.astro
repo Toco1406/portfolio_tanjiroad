@@ -1,6 +1,7 @@
 ---
+import Hero from '../components/Hero.astro';
 import Layout from '../layouts/Layout.astro';
-import { about, contact, gallery, hero, travels } from '../data/site';
+import { about, contact, gallery, travels } from '../data/site';
 
 const sections = [
   { id: 'a-propos', ...about },
@@ -11,10 +12,7 @@ const sections = [
 ---
 
 <Layout>
-  <section class="hero section container">
-    <p class="eyebrow">{hero.eyebrow}</p>
-    <h1>{hero.title}</h1>
-  </section>
+  <Hero />
 
   {
     sections.map(({ id, eyebrow, title }) => (
@@ -25,13 +23,3 @@ const sections = [
     ))
   }
 </Layout>
-
-<style>
-  .hero {
-    padding-top: 160px;
-  }
-
-  h1 {
-    font-size: clamp(4.5rem, 11vw, 8.5rem);
-  }
-</style>
