@@ -1,0 +1,57 @@
+---
+import { footer, site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="container">
+  <div class="footer__inner">
+    <p>© {year} {site.name}</p>
+    <ul>
+      {footer.links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 24px;
+    margin-top: 48px;
+    padding-block: 12px 32px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  li + li::before {
+    content: '·';
+    margin-inline: 8px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+</style>

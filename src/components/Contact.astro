@@ -1,0 +1,133 @@
+---
+import instagram from '../assets/icons/instagram.svg?url';
+import tiktok from '../assets/icons/tiktok.svg?url';
+import youtube from '../assets/icons/youtube.svg?url';
+import { contact } from '../data/site';
+
+const icons: Record<string, string> = {
+  TikTok: tiktok,
+  Instagram: instagram,
+  YouTube: youtube,
+};
+---
+
+<section class="contact section container" id="contact" aria-labelledby="contact-titre">
+  <div>
+    <p class="eyebrow">{contact.eyebrow}</p>
+    <h2 id="contact-titre">{contact.title}</h2>
+  </div>
+
+  <div class="contact__details">
+    <h3>{contact.emailTitle}</h3>
+    <a class="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>
+
+    <h3>{contact.socialsTitle}</h3>
+    <ul class="contact__socials">
+      {
+        contact.socials.map(({ name, handle, href }) => (
+          <li>
+            <a class="social" href={href} target="_blank" rel="noopener noreferrer">
+              <img src={icons[name]} alt="" width="30" height="30" loading="lazy" />
+              <span class="social__name">{name}</span>
+              <span class="social__handle">{handle}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 40px;
+  }
+
+  h2 {
+    max-width: 18ch;
+    color: #ffffff;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .contact__email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 12px;
+    text-underline-offset: 4px;
+    transition: color 0.25s ease;
+  }
+
+  .contact__socials {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 60px;
+    padding: 12px 16px;
+    border: 1px solid #4d4d4d;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: border-color 0.25s ease;
+  }
+
+  .social__name {
+    font-weight: 600;
+  }
+
+  .social__handle {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .social svg {
+    flex: none;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    .contact__email:hover {
+      color: var(--accent);
+    }
+
+    .social:hover {
+      border-color: #ffffff;
+    }
+  }
+
+  /* Desktop : titre à gauche, coordonnées alignées à droite */
+  @media (min-width: 900px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) 456px;
+      gap: var(--gutter);
+    }
+
+    h2 {
+      font-size: min(6.2vw, 5.5rem);
+    }
+
+    .contact__details {
+      text-align: right;
+    }
+
+    .contact__email {
+      text-decoration: none;
+    }
+  }
+</style>

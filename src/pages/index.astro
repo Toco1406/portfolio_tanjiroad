@@ -1,13 +1,13 @@
 ---
 import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
 import Layout from '../layouts/Layout.astro';
-import { contact, gallery, travels } from '../data/site';
+import { gallery, travels } from '../data/site';
 
 const sections = [
   { id: 'voyages', ...travels },
   { id: 'photographie', ...gallery },
-  { id: 'contact', ...contact },
 ];
 ---
 
@@ -23,4 +23,6 @@ const sections = [
       </section>
     ))
   }
+
+  <Contact />
 </Layout>

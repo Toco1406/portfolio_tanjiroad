@@ -50,12 +50,20 @@ html:has(dialog[open]) {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
+}
+
+/* Garde le footer en bas, même sur une page courte */
+main {
+  flex: 1;
 }
 
 h1,

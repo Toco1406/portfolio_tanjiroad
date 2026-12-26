@@ -2,6 +2,7 @@
 import '@fontsource/bebas-neue';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { site } from '../data/site';
 
@@ -30,5 +31,6 @@ const { title = site.title, description = site.description } = Astro.props;
     <main id="contenu">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

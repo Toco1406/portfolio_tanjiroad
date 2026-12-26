@@ -54,10 +54,19 @@ export const galleryPage = {
 export const contact = {
   eyebrow: '04 — Contact',
   title: 'Une idée de collab\u00a0? Parlons-en.',
+  emailTitle: 'E-mail',
   email: 'lucas.aissaoui@outlook.fr',
+  socialsTitle: 'Mes réseaux',
   socials: [
     { name: 'TikTok', handle: '@tanjiro69dz', href: 'https://www.tiktok.com/@tanjiro69dz' },
     { name: 'Instagram', handle: '@tanjiroad69', href: 'https://www.instagram.com/tanjiroad69/' },
-    { name: 'YouTube', handle: '@tanjiroad', href: 'https://www.youtube.com/@tanjiroad' },
+    { name: 'YouTube', handle: '@tanjiroad547', href: 'https://www.youtube.com/@tanjiroad547' },
+  ],
+};
+
+export const footer = {
+  links: [
+    { label: 'Mentions légales', href: '/mentions-legales' },
+    { label: 'Confidentialité', href: '/confidentialite' },
   ],
 };
