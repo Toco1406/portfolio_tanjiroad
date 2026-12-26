@@ -1,28 +1,21 @@
 ---
 import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
+import Gallery from '../components/Gallery.astro';
 import Hero from '../components/Hero.astro';
 import Layout from '../layouts/Layout.astro';
-import { gallery, travels } from '../data/site';
-
-const sections = [
-  { id: 'voyages', ...travels },
-  { id: 'photographie', ...gallery },
-];
+import { travels } from '../data/site';
 ---
 
 <Layout>
   <Hero />
   <About />
 
-  {
-    sections.map(({ id, eyebrow, title }) => (
-      <section class="section container" id={id} aria-labelledby={`${id}-titre`}>
-        <p class="eyebrow">{eyebrow}</p>
-        <h2 id={`${id}-titre`}>{title}</h2>
-      </section>
-    ))
-  }
+  <section class="section container" id="voyages" aria-labelledby="voyages-titre">
+    <p class="eyebrow">{travels.eyebrow}</p>
+    <h2 id="voyages-titre">{travels.title}</h2>
+  </section>
 
+  <Gallery />
   <Contact />
 </Layout>

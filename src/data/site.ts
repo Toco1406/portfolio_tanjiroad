@@ -41,6 +41,7 @@ export const gallery = {
   title: 'Galerie',
   text: 'Voici quelques captures de mes instants préférés',
   linkLabel: 'Voir toute la galerie',
+  href: '/photographie',
 };
 
 export const travelsPage = {
