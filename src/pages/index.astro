@@ -1,10 +1,10 @@
 ---
+import About from '../components/About.astro';
 import Hero from '../components/Hero.astro';
 import Layout from '../layouts/Layout.astro';
-import { about, contact, gallery, travels } from '../data/site';
+import { contact, gallery, travels } from '../data/site';
 
 const sections = [
-  { id: 'a-propos', ...about },
   { id: 'voyages', ...travels },
   { id: 'photographie', ...gallery },
   { id: 'contact', ...contact },
@@ -13,6 +13,7 @@ const sections = [
 
 <Layout>
   <Hero />
+  <About />
 
   {
     sections.map(({ id, eyebrow, title }) => (

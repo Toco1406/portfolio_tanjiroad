@@ -28,6 +28,7 @@ export const about = {
   eyebrow: '01 — À propos',
   title: 'Qui se cache derrière la caméra\u00a0?',
   text: "Depuis 2021, j'ai pu commencer à faire ce que j'aime\u00a0: voyager. Avec aujourd'hui plus d'une centaine de randonnées en France et dans le monde, la randonnée est mon activité préférée pour découvrir les montagnes françaises et explorer un pays en profondeur.",
+  imageAlt: 'Lucas debout dans un sac de couchage vert, sur un sommet enneigé face aux montagnes',
 };
 
 export const travels = {

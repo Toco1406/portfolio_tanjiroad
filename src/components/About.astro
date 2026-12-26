@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/a-propos.jpg';
+import { about } from '../data/site';
+---
+
+<section class="about section container" id="a-propos" aria-labelledby="a-propos-titre">
+  <div class="about__head">
+    <p class="eyebrow">{about.eyebrow}</p>
+    <h2 id="a-propos-titre">{about.title}</h2>
+  </div>
+
+  <div class="about__media">
+    <Image
+      src={photo}
+      alt={about.imageAlt}
+      widths={[400, 600, 900, 1200]}
+      sizes="(max-width: 767px) calc(100vw - 48px), 460px"
+    />
+  </div>
+
+  <p class="about__text">{about.text}</p>
+</section>
+
+<style>
+  /* Mobile : titre, photo, texte */
+  .about {
+    display: grid;
+    gap: 28px;
+  }
+
+  .about__media {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+  }
+
+  .about__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+
+  /* Desktop : photo à gauche, titre et texte à droite, centrés en hauteur */
+  @media (min-width: 768px) {
+    .about {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 1fr auto auto 1fr;
+      gap: 0 var(--gutter);
+    }
+
+    .about__media {
+      grid-column: 1 / span 5;
+      grid-row: 1 / -1;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 2 / 3;
+      border-radius: 48px;
+    }
+
+    .about__head {
+      grid-column: 7 / -1;
+      grid-row: 2;
+    }
+
+    .about__head h2 {
+      font-size: min(6.2vw, 5.5rem);
+    }
+
+    .about__text {
+      grid-column: 7 / -1;
+      grid-row: 3;
+      margin-top: 32px;
+    }
+  }
+</style>
