@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { travelsPage, site } from '../data/site';
+---
+
+<Layout title={`${travelsPage.title} – ${site.name}`}>
+  <section class="section section--top container">
+    <h1>{travelsPage.title}</h1>
+  </section>
+</Layout>
+
+<style>
+  h1 {
+    color: var(--title);
+    font-size: clamp(4rem, 10vw, 7.5rem);
+  }
+</style>

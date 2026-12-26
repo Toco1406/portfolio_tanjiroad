@@ -44,6 +44,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Bloque le défilement de la page quand une fenêtre est ouverte */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -102,6 +107,12 @@ button {
 
 .section {
   padding-block: calc(var(--section-space) / 2);
+  scroll-margin-top: 40px;
+}
+
+/* Première section d'une page : laisse la place au header */
+.section--top {
+  padding-top: 160px;
 }
 
 .eyebrow {

@@ -10,8 +10,8 @@ export const site = {
 
 export const nav = [
   { label: 'À propos', href: '/#a-propos' },
-  { label: 'Voyages', href: '/#voyages' },
-  { label: 'Photographie', href: '/#photographie' },
+  { label: 'Voyages', href: '/voyages' },
+  { label: 'Photographie', href: '/photographie' },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -19,8 +19,8 @@ export const hero = {
   eyebrow: 'Voyage randonnée & photographie',
   title: 'Born to explore.',
   subtitle: "J'explore la planète à travers ma caméra",
-  primary: { label: 'Découvrir mes voyages', href: '/#voyages' },
-  secondary: { label: 'Photographie', href: '/#photographie' },
+  primary: { label: 'Découvrir mes voyages', href: '/voyages' },
+  secondary: { label: 'Photographie', href: '/photographie' },
 };
 
 export const about = {
@@ -39,6 +39,14 @@ export const gallery = {
   title: 'Galerie',
   text: 'Voici quelques captures de mes instants préférés',
   linkLabel: 'Voir toute la galerie',
+};
+
+export const travelsPage = {
+  title: 'Carnets de voyages',
+};
+
+export const galleryPage = {
+  title: 'Galerie',
 };
 
 export const contact = {

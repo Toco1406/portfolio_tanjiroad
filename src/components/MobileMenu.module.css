@@ -1,0 +1,61 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.25);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 20px var(--margin);
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.list {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.list a {
+  display: block;
+  padding-block: 20px;
+  font-family: var(--font-title);
+  font-size: 3rem;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.list a:active {
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .openButton {
+    display: none;
+  }
+}
