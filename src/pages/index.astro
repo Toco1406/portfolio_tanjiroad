@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { about, contact, gallery, hero, travels } from '../data/site';
+
+const sections = [
+  { id: 'a-propos', ...about },
+  { id: 'voyages', ...travels },
+  { id: 'photographie', ...gallery },
+  { id: 'contact', ...contact },
+];
+---
+
+<Layout>
+  <section class="section container">
+    <p class="eyebrow">{hero.eyebrow}</p>
+    <h1>{hero.title}</h1>
+  </section>
+
+  {
+    sections.map(({ id, eyebrow, title }) => (
+      <section class="section container" id={id} aria-labelledby={`${id}-titre`}>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 id={`${id}-titre`}>{title}</h2>
+      </section>
+    ))
+  }
+</Layout>
+
+<style>
+  h1 {
+    font-size: clamp(4.5rem, 11vw, 8.5rem);
+  }
+</style>
